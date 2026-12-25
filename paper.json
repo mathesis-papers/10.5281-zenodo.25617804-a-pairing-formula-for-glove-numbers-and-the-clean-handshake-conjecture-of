@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 81865,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "2e8920b2f29d39855b7b6c5b29b502eabe753c7c23dd07ac0c42ff39dd993664",
+      "sha256": "2e8920b2f29d39855b7b6c5b29b502eabe753c7c23dd07ac0c42ff39dd993664"
+    },
+    "source": {
+      "bytes": 11744,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "302ecf8fd736247601cfc7702ef9ae5b066df4575a6a06573a033edcd08698af",
+      "sha256": "302ecf8fd736247601cfc7702ef9ae5b066df4575a6a06573a033edcd08698af"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove Conjecture 2 of Byrne, Sherwood and Wilmarth (Clean handshake sequences, arXiv:2610.17602v2, Section 4, page 14) by marking first and last contacts on each glove. The complete graph on n ≥ 1 players requires exactly n−1 gloves. For every graph without isolates we express the saving over one glove per player as the maximum number of disjoint pairs satisfying three adjacency conditions. We also determine the glove number of every complete multipartite graph.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 81865,
+      "sha256": "2e8920b2f29d39855b7b6c5b29b502eabe753c7c23dd07ac0c42ff39dd993664",
+      "url": "/api/v1/collected-papers/byrne-sherwood-wilmarth-clean-handshake-conjecture-2/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-25T00:58:26.971506787Z",
+    "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+    "repository_name": "10.5281-zenodo.25617804-a-pairing-formula-for-glove-numbers-and-the-clean-handshake-conjecture-of",
+    "source": {
+      "bytes": 11744,
+      "sha256": "302ecf8fd736247601cfc7702ef9ae5b066df4575a6a06573a033edcd08698af",
+      "url": "/api/v1/collected-papers/byrne-sherwood-wilmarth-clean-handshake-conjecture-2/files/source?version=3"
+    },
+    "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-25T00:58:26.971506787Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+  }
+}

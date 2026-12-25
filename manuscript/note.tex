@@ -1,0 +1,401 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Clean handshake sequences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\gl}{gl}
+\title{A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+By marking first and last contacts on each glove, we prove Conjecture~2
+of Byrne, Sherwood and Wilmarth \cite[\S4, p.~14]{bsw}
+(arXiv:2610.17602v2). The complete graph on $n\ge1$ players requires
+exactly $n-1$ gloves. For every graph without isolates we express the
+saving over one glove per player as the maximum number of disjoint
+pairs satisfying three adjacency conditions. We also determine the
+glove number of every complete multipartite graph.
+\end{abstract}
+
+\section{How many gloves can be saved?}
+
+In \emph{Clean handshake sequences} \cite[\S4, p.~14, Conjecture~2]{bsw},
+Byrne, Sherwood and Wilmarth conjecture that
+\textquotedblleft For all $n$, $\gl(K_n)=n-1$.\textquotedblright{}
+Here $K_n$ requires every pair among $n$ players to shake hands.
+One player can go without a glove. We show that saving a second glove
+would force a missing handshake. In a complete multipartite graph
+players meet precisely when they belong to different parts, so each
+such missing edge forces two players into the same part.
+
+We use the rules of \cite[Definition 1, pp.~2--3]{bsw}. Each edge of a
+finite simple graph prescribes one handshake, in any order. Each side of
+a reversible glove carries an initially empty set of player labels.
+A player may directly touch a side only if it carries at most that player's
+own label. The touch adds that label. With one glove the two players touch
+opposite sides. With two oriented gloves the players touch the chosen
+inside sides, which must be distinct, and both outside sides receive the
+union of their previous sets. All updates are simultaneous and other sides
+are unchanged. Even if the chosen sides belong to one physical glove, all
+the equations must hold. The glove number $\gl(G)$ minimizes the number
+of distinct physical gloves used in a clean sequence for $G$.
+
+Byrne, Sherwood and Wilmarth obtained upper bounds of $n-1$ for $K_n$
+and $\lfloor 3n/2\rfloor$ for the graph $K_{n,n}$ with two parts of size $n$ and lower bounds within $o(n)$ of them
+\cite[Theorems 2 and 3, pp.~5--6]{bsw}. Their asymptotic method allows
+exceptions among the edges. We keep every handshake and count components
+of an auxiliary graph instead.
+
+\begin{theorem}\label{main}
+Let $G$ be complete multipartite with $N$ vertices in at least two
+nonempty parts. Let $b$ be the largest part size. Then
+\[
+  N-\gl(G)=
+  \begin{cases}
+  2 &\text{if $b=2$ and at least two parts have size two},\\
+  \lceil b/2\rceil &\text{otherwise}.
+  \end{cases}
+\]
+\end{theorem}
+
+\newpage
+\section{First and last contacts}
+
+Fix a clean sequence using $g$ gloves on $N$ players. Labels persist, so
+all direct touches of a side are by a single player, its \emph{owner}.
+Assign a common dummy owner $*$ to every side never directly touched.
+Form a multigraph on the players and $*$ with one edge per used glove,
+joining the owners of its two sides. Keep loops and repeated edges.
+
+A component on $v$ vertices has at least $v-1$ edges, by taking a spanning
+tree after dropping loops and merging parallel edges
+\cite[\S4.2, Proposition 4.2.4]{levin}. Equality makes the component
+a tree. Summing vertices minus edges over the components gives $N+1-g$.
+The component of $*$ contributes at most one, so there are at least
+$N-g$ tree components avoiding $*$. In each, both sides of every glove
+have been touched directly. If $G$ has no isolated vertices, each such
+tree has at least two players, since every player touches some glove.
+
+For each glove mark one player who directly touches it at its first use,
+and independently mark one at its last use. Break ties arbitrarily.
+A tree $T_i$ avoiding $*$ has one fewer glove than players. Choose a
+player $x_i$ without a first mark and a player $y_i$ without a last
+mark in $T_i$. They may coincide.
+
+\begin{lemma}\label{cross}
+In a clean sequence on $G$, let $T_i,T_j$ be distinct owner trees
+avoiding the dummy. In each choose $x$ missed by the first marks and
+$y$ missed by the last marks, indexed by its tree. Then the pair $x_i,y_j$ is a nonedge of $G$.
+If $x_i=y_i$, this player has no neighbour anywhere in $T_j$.
+\end{lemma}
+
+\begin{proof}
+A handshake across components requires distinct physical gloves, since
+two players touching one glove lie in the same component. Suppose $x_i$
+meets a player $q$ in $T_j$, wearing gloves $A$ and $B$, respectively.
+Only $x_i$ touches $A$ directly at this step. The first mark of $A$
+therefore comes from a strictly earlier step and from its opposite side,
+since $x_i$ owns the inside and has no first mark. Thus the outside of $A$ carries the label
+of a player in $T_i$.
+
+That label passes to the outside of $B$. Its owner belongs to $T_j$,
+so no player can touch it after this step. If $q=y_j$, the last mark of $B$ would require just such
+a later touch, proving the first assertion.
+
+If $x_i=y_i$, the last mark of $A$ likewise forces a later touch of
+its outside. But the outside of $B$ has an owner, and that owner must
+have touched it earlier, since a later touch is impossible and only $q$
+touches the inside now. Hence a label from $T_j$ also passes to the
+outside of $A$, precluding the required later touch.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, lower bound on the cost]
+Put $d=N-g$. Suppose $d\ge2$ and select $d$ of the trees above.
+By Lemma~\ref{cross}, $x_i$ and $y_j$ lie in the same part for $i\ne j$.
+For $d\ge3$ all representatives lie in one part, since any two $x$'s
+share a third index $j$ whose $y_j$ is in their part, and each $y_j$
+belongs to the part of any $x_i$ with $i\ne j$.
+For $d=2$ there may instead be two distinct parts, each containing
+at least two players, from the pairs $(x_1,y_2)$ and $(x_2,y_1)$.
+This gives $d\le\lceil b/2\rceil$ if $b\ge3$ and the stated exception
+if $b=2$.
+
+In the common-part case call the part $P$. If $x_i\ne y_i$ for every
+$i$, it contains at least $2d$ players. Otherwise choose $i$ with
+$x_i=y_i$. By the second assertion of the lemma, every other selected
+tree lies entirely in $P$. Each contains at least two players, so
+\[
+ b\ge |P|\ge 1+2(d-1),\qquad d\le\lceil b/2\rceil.
+\]
+For $d\le1$ the claimed bound holds immediately.
+\end{proof}
+
+\newpage
+\section{Schedules attaining the bounds}
+
+\begin{proof}[Proof of Theorem~\ref{main}, upper bound on the cost]
+Take a largest part $P$ and write $W=V(G)\setminus P$. Give each
+player in $W$ a personal glove. Pair off the players in $P$ as
+$u_i,v_i$ with one glove per pair, leaving one player $z$ over if $b$
+is odd. First perform all prescribed handshakes within $W$, then all
+those between $W$ and the $u_i$, each participant wearing a glove.
+Every outside remains empty. Next, if present, $z$ meets each member
+of $W$ using just that member's glove. Finally invert the pair gloves
+for the $v_i$ and have them meet $W$ with both parties gloved. The
+$v_i$ touch fresh sides and the members of $W$ keep their own insides.
+The outsides that now exchange labels need never be touched directly
+again. The cost is $N-b+\lfloor b/2\rfloor$. This extends the schedules
+of \cite[\S\S3.2.2 and 3.3.2, pp.~11--12]{bsw}.
+
+For the exception choose parts $\{a,a'\}$ and $\{c,c'\}$.
+Assign gloves to the pairs $(a,c')$ and $(c,a')$ and personal gloves
+to all remaining players $R$. First play the prescribed edges within
+$R\cup\{a,c\}$ with both parties gloved. The outsides are still empty.
+Play $ac'$ and $ca'$ with one glove each, then invert these gloves
+for $c'$ and $a'$. Play $a'c'$ and all edges from $\{a',c'\}$ to $R$
+with both parties gloved. Every inside has its own player throughout
+each phase and the last phase requires no further flips.
+This uses $N-2$ gloves and includes the four-player schedule
+of \cite[Example 1, p.~4]{bsw} when $R$ is empty.
+\end{proof}
+
+\begin{corollary}
+The complete graph $K_n$ on $n\ge1$ players has glove number $n-1$.
+\end{corollary}
+\begin{proof}
+For $K_1$ the empty sequence suffices. Otherwise take singleton parts
+in Theorem~\ref{main}.
+\end{proof}
+
+Conjecture~2 also appears on p.~14 of
+\href{https://arxiv.org/pdf/2610.17602v1}{the first version}, whose
+byline includes Ioannis Tsokanos. The two equal parts in Conjecture~1
+\cite[\S4, p.~14]{bsw} illustrate why the exception in Theorem~\ref{main}
+matters. The authors' example on four players saves two gloves
+relative to giving everyone a glove.
+
+Vepir gave the balanced schedule in \cite[steps 1--3]{puzzle} and
+discussed both upper bounds in \cite[The general problem and Complete
+bipartite graphs]{vepir}.
+There the number of layers is unrestricted. The two-phase complete
+graph schedule and the three stages for odd equal teams use at most two
+layers and apply here. Arbitrary stacks give a different optimization
+problem. Vardi credits Hajnal and Lov\'asz for earlier bounds in the
+stacking model and reports seven gloves in total for two teams
+of six \cite{vardi}, where the present rules require nine gloves.
+
+\newpage
+\section{A pairing formula for arbitrary graphs}
+
+A pair can share a glove in two ways. Its players can wear it in
+succession, or one can keep it throughout while the other meets
+neighbours using their gloves. In the second case two players relying
+on the same neighbour would need the same outside surface.
+
+\begin{theorem}\label{pairing}
+Let $G$ be a finite simple graph on $N$ vertices without isolates.
+Then $N-\gl(G)$ is the maximum number of disjoint ordered pairs
+of vertices, divided into two families $(a_i,b_i)$ and $(c_j,z_j)$,
+subject to the following conditions. Either family may be empty, and
+vertices in no pair form a set $U$.
+\begin{enumerate}
+\item $a_i b_h$ is absent whenever $i\ne h$.
+\item Each $z_j$ has no paired neighbour other than possibly $c_j$.
+\item Each vertex of $U$ is adjacent to at most one $z_j$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Given $t$ pairs, give each pair one glove and each $u\in U$ one glove.
+First play all edges among the $a_i,c_j$ and $U$ with both players
+gloved. All outsides remain empty. Next play each prescribed within-pair
+edge using the pair's glove alone. Play every edge $uz_j$ with $u\in U$
+using only $u$'s glove. Its outside is fresh because condition~3 allows
+at most one such edge at $u$. Invert the first family's gloves for the
+$b_i$. Each new inside is empty or carries just $b_i$'s label.
+The $c_j$ and $U$ keep their gloves. Conditions 1 and 2 leave only
+edges from the $b_i$ to one another, to the $c_j$ or to $U$.
+Play these with both parties gloved. This uses at most $N-t$ gloves.
+
+Conversely, take a clean sequence of cost $g$. From each of the $k$
+tree components avoiding $*$ take one pair. Use $(x_i,y_i)$ when
+distinct. When they coincide, use that player as $z_j$ and any other
+vertex of the same tree as $c_j$. Lemma~\ref{cross} gives conditions
+1 and 2. We bound how many pairs must be discarded to enforce 3.
+
+Suppose $z_j$ meets $u$ outside its tree. They wear distinct gloves
+$A,B$ respectively. Since $z_j$ has neither mark, the outside of $A$
+has been touched earlier and must be touched later by its owner in the
+tree. Thus the outside of $B$ cannot have been touched earlier by
+its owner outside the tree, since that label would prevent the later
+touch of $A$. Nor can it be touched later, since it now carries the
+tree owner's label. Hence $B$ joins $u$ to $*$ in the owner graph.
+Two different trees require distinct such gloves at $u$, since the
+first label would otherwise pass to the second tree's glove and
+prevent its required later touch.
+
+
+\newpage
+\noindent
+Let $r_u$ count the $z_j$ adjacent to $u$,
+where $u$ ranges over the players in the component $D$ of $*$. At most one of the $r_u$
+parallel edges from $u$ to $*$ belongs to a spanning tree of $D$.
+Thus, writing $e(D),v(D)$ for its edge and vertex counts,
+\[
+  \sum_{u\in D\setminus\{*\}}\max(0,r_u-1)
+  \le e(D)-v(D)+1\le k-(N-g).
+\]
+The last inequality follows by summing vertices minus edges as in
+Section~2. Indeed, $N+1-g\le k+v(D)-e(D)$ since the other
+components each contribute at most zero. For each $u$ with $r_u>1$,
+select for deletion all but one of the pairs whose $z_j$ meets $u$.
+Take the union of these deletions.
+Outside $D$ a player can meet only the $z_j$ from its own tree, if any.
+This also applies to newly unpaired players. Thus condition~3 holds
+and at least $N-g$ pairs remain. Taking $g=\gl(G)$ proves the formula.
+\end{proof}
+
+\subsection*{Equality in the side count}
+
+Every player in a graph without isolates touches a side and each
+side has at most one owner. Thus $2\gl(G)\ge N$. By
+Theorem~\ref{pairing}, equality in the rounded bound
+$\gl(G)=\lceil N/2\rceil$ holds in even order exactly when a pairing
+of all vertices satisfies conditions 1 and 2. In odd order it holds
+exactly when there exist a vertex $v$ and a pairing of $G-v$ satisfying
+conditions 1 and 2 such that at most one $z_j$ is adjacent to $v$
+in $G$. That edge uses $v$'s glove between the two gloved phases.
+
+This gives a replacement for the two necessity claims in
+\cite[Theorem 5, p.~6]{bsw}. For even order the authors require that
+\emph{$V(G)$ can be partitioned into equal parts $X,Y$ such that
+$G[X,Y]$ is a matching plus isolated vertices}. This is the case
+with just the first family, by completing the matching to a pairing.
+In $K_{1,3}$ the centre has two neighbours across every bisection,
+yet two gloves suffice by Theorem~\ref{main}. The centre can keep its
+glove before and after meeting the leaf on its reverse side.
+For odd order the authors require that \emph{$G$ contains a vertex $v$
+such that $G-v$ satisfies (a)}, the same bisection condition.
+Take $K_{1,1,3}$, of cost three by Theorem~\ref{main}. Deleting any
+vertex leaves a universal vertex on four players, again precluding
+such a bisection. In even order with minimum degree at least two the
+bisection criterion is exact, since then the second family is empty.
+
+\newpage
+\section{Random and regular graphs}
+
+Disjoint sets of size $t$ with no edges between them save at least $t$
+gloves. Pair the two sets bijectively and give each other vertex its own
+glove. Play the edges on the first set and the other vertices, then
+invert the paired gloves and play the remaining edges. Both endpoints
+always wear gloves, so the first phase leaves all outsides empty.
+This is the construction of \cite[Lemma 1, pp.~6--7]{bsw} with all
+prescribed internal edges included.
+
+\begin{corollary}\label{random}
+For a random graph on $N$ vertices with edges present independently
+with probability $1/2$, $(N-\gl(G))/\log_2 N$ converges in probability
+to $2$.
+\end{corollary}
+\begin{proof}
+Write $L=\log_2 N$ and fix $0<\varepsilon<1$. The probability of an
+isolate is at most $N2^{1-N}$. Without isolates, a saving of at least
+$d=\lceil(2+\varepsilon)L\rceil$ gives at least $d$ pairs by
+Theorem~\ref{pairing}. Retain any $d$ of them. Every two
+pairs force at least two distinct nonedges between them. For two pairs
+of the first family these are the two off-diagonal pairs, and otherwise
+a $z_j$ misses both players of the other pair. Hence the probability
+of such a witness is at most $2^d N^{2d}2^{-d(d-1)}=o(1)$, counting
+ordered vertices and the two choices of family.
+
+For the reverse bound choose two fixed disjoint halves of size
+$m=\lfloor N/2\rfloor$. Count by $Z$ the ways to choose $t$ vertices on
+each side with no edges across, for $t=\lfloor(2-\varepsilon)L\rfloor$.
+For two independent uniform choices of such subsets before exposing
+edges, let $A,B$ be the intersection sizes on the respective sides.
+The two tests share $AB$ absent edges, so
+\[
+ \frac{\mathbb E Z^2}{(\mathbb E Z)^2}=\mathbb E\,2^{AB}.
+\]
+For $a\ge1$, $\Pr(A=a)\le\binom ta(t/m)^a\le(t^2/m)^a$ by specifying
+$a$ common vertices. The same holds independently for $B$.
+Since $ab\le t(a+b)/2$ for $a,b\le t$, the excess over one is at most
+$\sum_{a,b\ge1}(2^{t/2}t^2/m)^{a+b}=o(1)$.
+Chebyshev's inequality gives $\Pr(Z=0)=o(1)$, as required.
+\end{proof}
+
+\begin{corollary}\label{regular}
+For a simple graph $G$ on $N$ vertices of maximum degree at most an integer $d\ge2$, $\gl(G)\le N-\lfloor(N-2)/d\rfloor$
+when $N\ge2$.
+\end{corollary}
+\begin{proof}
+Take $t=\lfloor(N-2)/d\rfloor$ vertices by taking whole components
+then, if necessary, a connected piece of the next component (grow it
+one neighbour at a time). A piece of size $s$ has at least $s-1$ internal
+edges, leaving at most $(d-2)s+2$ edges going out. Whole components
+contribute none. At least $N-t-(d-2)t-2\ge t$ vertices outside the
+set have no neighbour in it. Apply the two-phase construction.
+\end{proof}
+
+\newpage
+\section{Consequences and scope}
+
+Corollary~\ref{random} sharpens the $o(N)$ error in
+\cite[Theorem 4, p.~6]{bsw} to a saving of $(2+o(1))\log_2 N$ with
+high probability. For fixed $d\ge 3$, let $M_{\rm gl}(d)$ denote the
+limsup over feasible orders of the maximum of $\gl(G)/N$ among
+$d$-regular graphs. Dividing Corollary~\ref{regular} by $N$ gives
+\[
+ M_{\rm gl}(d)\le 1-1/d,
+\]
+improving $1-1/(d+2)$ in \cite[Proposition 3, p.~15]{bsw}.
+In particular $1/2\le M_{\rm gl}(3)\le2/3$, using the side count for
+the lower bound. The exact cubic value in Problem~2 on that page
+remains undetermined here.
+
+\raggedright
+\paragraph{Formal scope.}
+The Lean proof of \href{https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Model.lean#L176}{uniqueness of the player touching a side}
+(\texttt{Schedule.CleanTrace.touch\_unique}) underlies the owner graph.
+The \href{https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/ComponentDeficit.lean#L81}{component lemma}
+(\texttt{exists\_unmarked\_of\_card\_add\_two\_lt}) supplies two
+representatives in different components when $g\le N-2$.
+The \href{https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean#L478}{complete-graph theorem}
+(\texttt{complete\_glove\_number}) gives the least cost $n-1$ for every
+positive $n$. The simultaneous choices and coincident case in Section~2,
+the multipartite and pairing formulas, and the random and degree bounds
+have written proofs here. The accompanying programs check multipartite
+schedules through order 16 and the pairing construction through order 7.
+
+\begin{thebibliography}{9}
+\bibitem{bsw} J. Byrne, C. Sherwood and B. Wilmarth,
+\emph{Clean handshake sequences}, 2026.
+\href{https://arxiv.org/abs/2610.17602v2}{arXiv:2610.17602v2}.
+\bibitem{levin} O. Levin, \emph{Discrete Mathematics: An Open Introduction},
+3rd ed., \href{https://discrete.openmathbooks.org/dmoi3/sec_trees.html}{\S4.2, Trees}.
+\bibitem{vardi} I. Vardi, \emph{Re: condoms}, sci.math, 6 January 1993,
+\href{https://www.math.uni-bielefeld.de/~sillke/PUZZLES/condoms-n-m}{formula and six-by-six example}.
+\bibitem{puzzle} Vepir, \href{https://puzzling.stackexchange.com/a/110136}{Puzzling Stack Exchange, answer 110136}, 19 May 2021.
+\bibitem{vepir} Vepir, \emph{Minimal number of masks to safely meet all contacts during pandemic}, \href{https://math.stackexchange.com/q/4160228}{Mathematics Stack Exchange, question 4160228}, 3 June 2021.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

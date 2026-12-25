@@ -1,0 +1,238 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s1",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "Let $G$ be complete multipartite with $N$ vertices in at least two\nnonempty parts. Let $b$ be the largest part size. Then\n\\[\n  N-\\gl(G)=\n  \\begin{cases}\n  2 &\\text{if $b=2$ and at least two parts have size two},\\\\\n  \\lceil b/2\\rceil &\\text{otherwise}.\n  \\end{cases}\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s2",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "In a clean sequence on $G$, let $T_i,T_j$ be distinct owner trees\navoiding the dummy. In each choose $x$ missed by the first marks and\n$y$ missed by the last marks, indexed by its tree. Then the pair $x_i,y_j$ is a nonedge of $G$.\nIf $x_i=y_i$, this player has no neighbour anywhere in $T_j$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s3",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "The complete graph $K_n$ on $n\\ge1$ players has glove number $n-1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s4",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s4",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "Let $G$ be a finite simple graph on $N$ vertices without isolates.\nThen $N-\\gl(G)$ is the maximum number of disjoint ordered pairs\nof vertices, divided into two families $(a_i,b_i)$ and $(c_j,z_j)$,\nsubject to the following conditions. Either family may be empty, and\nvertices in no pair form a set $U$.\n\\begin{enumerate}\n\\item $a_i b_h$ is absent whenever $i\\ne h$.\n\\item Each $z_j$ has no paired neighbour other than possibly $c_j$.\n\\item Each vertex of $U$ is adjacent to at most one $z_j$.\n\\end{enumerate}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s5",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "For a random graph on $N$ vertices with edges present independently\nwith probability $1/2$, $(N-\\gl(G))/\\log_2 N$ converges in probability\nto $2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:3:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Combinatorics/CleanHandshake/Complete.lean"
+      },
+      "lineage": "collected:byrne-sherwood-wilmarth-clean-handshake-conjecture-2:s6",
+      "macros": {
+        "\\gl": "\\operatorname{gl}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2",
+      "scope": "in_scope",
+      "statement": "For a simple graph $G$ on $N$ vertices of maximum degree at most an integer $d\\ge2$, $\\gl(G)\\le N-\\lfloor(N-2)/d\\rfloor$\nwhen $N\\ge2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A pairing formula for glove numbers and the clean handshake conjecture of Byrne, Sherwood and Wilmarth for complete graphs",
+      "toolchain": null,
+      "version": 3,
+      "work": "byrne-sherwood-wilmarth-clean-handshake-conjecture-2"
+    }
+  ]
+}
